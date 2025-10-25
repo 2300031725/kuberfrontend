@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kuberfrontend-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kuberfrontend
+  template:
+    metadata:
+      labels:
+        app: kuberfrontend
+    spec:
+      containers:
+        - name: kuberfrontend
+          image: 2300031725/kuberfrontend:latest
+          ports:
+            - containerPort: 80
